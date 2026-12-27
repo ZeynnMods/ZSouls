@@ -28,7 +28,12 @@ jobs:
         working-directory: ${{ env.PROJECT }}
         run: gradle build --stacktrace
 
+      - name: Rename jar
+        run: |
+          cd "$PROJECT/build/libs"
+          for f in *.jar; do mv "$f" "${f%.jar}-fabric-26.3.jar"; done
+
       - uses: actions/upload-artifact@v6
         with:
-          name: zsouls-jar
+          name: zsouls-fabric-26.3
           path: ${{ env.PROJECT }}/build/libs/*.jar
